@@ -1,0 +1,107 @@
+Python Program to Demonstrate Lists, Dictionaries, and Tuples Using a Simple Shopping Cart System
+1. Aim
+To write a Python program that demonstrates the use of lists, dictionaries, and tuples by implementing a simple shopping cart system.
+2. Introduction
+Python provides several built-in data structures to store and manage data efficiently. Lists, dictionaries, and tuples are commonly used in real-world applications.
+In a shopping cart system:
+List: Stores multiple products added to the shopping cart.
+Dictionary: Stores product details such as product name, price, and quantity.
+Tuple: Stores fixed product information such as product ID, product name, and price.
+This program allows users to view available products, add products to the cart, display cart items, and calculate the total bill.
+3. Python Program
+
+# Shopping Cart System using Lists, Dictionaries, and Tuples
+
+# Tuple: Stores fixed product information
+products = (
+    (101, "Laptop", 50000),
+    (102, "Mouse", 500),
+    (103, "Keyboard", 1200),
+    (104, "Headphones", 2000),
+    (105, "Monitor", 12000)
+)
+
+# Dictionary: Stores product details
+product_details = {
+    101: {"name": "Laptop", "price": 50000},
+    102: {"name": "Mouse", "price": 500},
+    103: {"name": "Keyboard", "price": 1200},
+    104: {"name": "Headphones", "price": 2000},
+    105: {"name": "Monitor", "price": 12000}
+}
+# List: Stores shopping cart items
+cart = []
+# Display available products
+def display_products():
+    print("\n----- AVAILABLE PRODUCTS -----")
+    for product in products:
+        print("ID:", product[0],
+              "| Name:", product[1],
+              "| Price: Rs.", product[2])
+
+# Add product to cart
+def add_to_cart():
+    display_products()
+
+    product_id = int(input("\nEnter Product ID: "))
+    quantity = int(input("Enter Quantity: "))
+
+    if product_id in product_details and quantity > 0:
+        item = {
+            "name": product_details[product_id]["name"],
+            "price": product_details[product_id]["price"],
+            "quantity": quantity
+        }
+
+        cart.append(item)
+        print("Product added successfully!")
+    else:
+        print("Invalid Product ID or Quantity!")
+
+# Display shopping cart
+def display_cart():
+    print("\n----- SHOPPING CART -----")
+
+    if not cart:
+        print("Your cart is empty!")
+        return
+
+    total = 0
+
+    for item in cart:
+        amount = item["price"] * item["quantity"]
+        total += amount
+
+        print("Product:", item["name"])
+        print("Price: Rs.", item["price"])
+        print("Quantity:", item["quantity"])
+        print("Amount: Rs.", amount)
+        print("-------------------------")
+
+    print("Total Bill: Rs.", total)
+
+# Main shopping cart menu
+while True:
+    print("\n===== SHOPPING CART SYSTEM =====")
+    print("1. View Products")
+    print("2. Add Product to Cart")
+    print("3. View Shopping Cart")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == '1':
+        display_products()
+
+    elif choice == '2':
+        add_to_cart()
+
+    elif choice == '3':
+        display_cart()
+
+    elif choice == '4':
+        print("Thank you for shopping!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
